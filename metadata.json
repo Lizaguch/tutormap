@@ -1,0 +1,6 @@
+{
+  "name": "TutorMap",
+  "description": "პლატფორმა აბიტურიენტებისთვის საქართველოში: იპოვე და შეადარე რეპეტიტორები რუკაზე საგნის, ფასის, გამოცდილებისა და ფორმატის მიხედვით.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

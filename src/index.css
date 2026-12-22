@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-brand: #7138E8;
+  --color-brand-hover: #5D29CE;
+  --color-brand-deep: #4A1EAA;
+  --color-lavender: #F1EAFF;
+  --color-lavender-soft: #F9F7FD;
+  --color-navy: #211A3A;
+  --color-navy-muted: #585074;
+  --color-line: #EAE4F5;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Georgian", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  font-family: "Plus Jakarta Sans", "Noto Sans Georgian", system-ui, -apple-system, sans-serif;
+  background-color: #FFFFFF;
+  color: #211A3A;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #FFFFFF;
+  color: #211A3A;
+  overflow-x: hidden;
+}
+
+/* Balanced headlines and crisp numerals */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Leaflet map refinements to match TutorMap aesthetic */
+.leaflet-container {
+  font-family: "Plus Jakarta Sans", "Noto Sans Georgian", system-ui, sans-serif;
+  background: #F4F1FA;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 16px;
+  box-shadow: 0 14px 36px -8px rgba(33, 26, 58, 0.18);
+  border: 1px solid #EAE4F5;
+  padding: 0;
+  overflow: hidden;
+}
+
+.leaflet-popup-content {
+  margin: 0;
+  width: 248px !important;
+}
+
+.leaflet-popup-tip {
+  box-shadow: none;
+  border: 1px solid #EAE4F5;
+}
+
+.leaflet-popup-close-button {
+  color: #585074 !important;
+  font-size: 18px !important;
+  top: 8px !important;
+  right: 8px !important;
+  width: 26px !important;
+  height: 26px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.leaflet-popup-close-button:hover {
+  color: #211A3A !important;
+  background: #F1EAFF;
+}
+
+.tutormap-marker {
+  background: transparent;
+  border: none;
+}
+
+.tutormap-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  height: 32px;
+  border-radius: 9999px;
+  background: #211A3A;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 6px 16px -4px rgba(33, 26, 58, 0.32);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease;
+  cursor: pointer;
+}
+
+.tutormap-pin:hover,
+.tutormap-pin.is-active {
+  background: #7138E8;
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 10px 24px -6px rgba(113, 56, 232, 0.48);
+  z-index: 1000;
+}
+
+.tutormap-pin.is-online {
+  background: #585074;
+}
+
+.tutormap-pin.is-online.is-active,
+.tutormap-pin.is-online:hover {
+  background: #7138E8;
+}
+
+/* Custom minimal range slider */
+input[type="range"].tm-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #EAE4F5;
+  outline: none;
+}
+
+input[type="range"].tm-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #7138E8;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(113, 56, 232, 0.35);
+  cursor: pointer;
+}
+
+input[type="range"].tm-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #7138E8;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(113, 56, 232, 0.35);
+  cursor: pointer;
+}
+
+/* Subtle entrance transition using compositor-only properties */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up {
+    animation: none;
+  }
+  .tutormap-pin {
+    transition: none;
+  }
+}
+
+/* Focus visibility for accessibility */
+:focus-visible {
+  outline: 2px solid #7138E8;
+  outline-offset: 2px;
+}
+
+/* Hide scrollbars cleanly where appropriate */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
